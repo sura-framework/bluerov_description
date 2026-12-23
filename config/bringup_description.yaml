@@ -5,11 +5,11 @@ robot:
 
 description:
   package: bluerov_description
-  xacro: urdf/bigblue.urdf.xacro
+  xacro: urdf/bluegros.urdf.xacro
 
 ros2_control:
   params_package: bluerov_description
-  params: config/ros2_control_params_bigblue.yaml
+  params: config/ros2_control_params_bluegros.yaml
 
 diagnostics:
   params_package: sura_diagnostics
