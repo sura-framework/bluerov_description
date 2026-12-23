@@ -6,11 +6,12 @@
       - thruster_test_controller
 
     auv_controllers:
-      - body_force
-      - body_velocity
+      # Outermost first: this is the order in which they are updated every cycle.
       - position_hold
+      - body_velocity
       - stabilize
       - depth_hold
+      - body_force
 
     thruster_test_controller:
       type: forward_command_controller/ForwardCommandController
@@ -86,7 +87,6 @@
     feedforward_topic: /bluerov/controller/depth_hold/feedforward
     output_topic: /bluerov/controller/body_velocity/output
     pid_terms_topic: /bluerov/controller/body_velocity/pid_terms
-    body_force_controller_name: body_force
 
     kp_x: 30.0
     ki_x: 6.0
@@ -126,7 +126,6 @@
     navigator_topic: /bluerov/navigator/navigation
     output_topic: /bluerov/controller/position_hold/output
     pid_terms_topic: /bluerov/controller/position_hold/pid_terms
-    body_velocity_controller_name: body_velocity
     body_velocity_setpoint_topic: /bluerov/controller/body_velocity/setpoint
     setpoint_frame_id: world_ned
 
@@ -164,10 +163,6 @@
     angular_feedforward_threshold: 0.001
     feedforward_timeout: 0.25
 
-    linear_feedforward_threshold: 0.001
-    angular_feedforward_threshold: 0.001
-    feedforward_timeout: 0.25
-
 /bluerov/controller/stabilize:
   ros__parameters:
     debug.enabled: true
@@ -176,7 +171,6 @@
     setpoint_topic: /bluerov/controller/stabilize/set_point
     output_topic: /bluerov/controller/stabilize/output
     pid_terms_topic: /bluerov/controller/stabilize/pid_terms
-    body_force_controller_name: body_force
     body_force_command_topic: /bluerov/controller/body_force/command
     enable_roll_pitch_service_name: /bluerov/controller/stabilize/enable_roll_pitch
     disable_roll_pitch_service_name: /bluerov/controller/stabilize/disable_roll_pitch
@@ -215,18 +209,9 @@
     setpoint_topic: /bluerov/controller/depth_hold/set_point
     output_topic: /bluerov/controller/depth_hold/output
     pid_terms_topic: /bluerov/controller/depth_hold/pid_terms
-    body_force_controller_name: body_force
     body_force_command_topic: /bluerov/controller/body_force/command
     enable_roll_pitch_service_name: /bluerov/controller/depth_hold/enable_roll_pitch
     disable_roll_pitch_service_name: /bluerov/controller/depth_hold/disable_roll_pitch
-    allow_roll_pitch: false
-    feedforward_gain_x: 1.0
-    feedforward_gain_y: 1.0
-    feedforward_gain_z: 1.0
-    feedforward_gain_roll: 1.0
-    feedforward_gain_pitch: 1.0
-    feedforward_gain_yaw: 1.0
-
     allow_roll_pitch: false
     feedforward_gain_x: 1.0
     feedforward_gain_y: 1.0
