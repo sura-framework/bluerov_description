@@ -49,3 +49,38 @@ localization:
     latitude: 39.9944
     longitude: -0.0741
     heading: 0.0
+
+# Cores of each process. The control thread of ros2_control_node has its own one, core 1:
+# cpu_affinity in config/ros2_control_params_bigblue.yaml.
+cpu_partition:
+  enabled: true
+  default_cores: [0]  # Diagnostics, teleop and everything that is not below.
+  groups:
+    sensors_and_estimation:
+      cores: [2]
+      nodes:
+        - ros2_control_node  # Its other threads: sensors, thrusters and services.
+        - robot_state_publisher
+        - sura_imu_calibration_filter
+        - sura_imu_filter
+        - sura_imu_sim_relay
+        - pressure_to_pose
+        - imu_ned_to_enu
+        - ekf_filter_node
+        - navsat_transform_node
+        - enu_to_ned_odometry
+        - world_ned_to_world_enu
+        - world_ned_to_cirtesu_tank
+        - sura_navigator
+    commands_and_mission:
+      cores: [3]
+      nodes:
+        - controller_arbitrator
+        - robot_watchdog
+        - sura_control_manager_node
+        - surface_action_node
+        - go_to_depth_lifecycle_action_node
+        - go_to_pose_lifecycle_action_node
+        - orbit_point_lifecycle_action_node
+        - path_manager_lifecycle_node
+        - sura_bt_runner

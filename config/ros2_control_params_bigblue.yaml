@@ -1,6 +1,7 @@
 /bluerov/controller/controller_manager:
   ros__parameters:
     update_rate: 200
+    cpu_affinity: 1  # Core of the control thread. See cpu_partition in bringup_description.yaml.
 
     common_controllers:
       - thruster_test_controller
