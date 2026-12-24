@@ -1,7 +1,6 @@
 /bluerov/controller/controller_manager:
   ros__parameters:
     update_rate: 200
-    cpu_affinity: 1  # The control thread always runs on this core. The others can use it too.
 
     common_controllers:
       - thruster_test_controller
