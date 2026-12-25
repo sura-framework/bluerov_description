@@ -185,7 +185,7 @@
       <param name="environment">$(arg environment)</param>
     </hardware>
 
-    <joint name="$(arg robot_name)/Thruster_R_FORWARD_FRONT">
+    <gpio name="$(arg robot_name)/Thruster_R_FORWARD_FRONT">
       <command_interface name="effort"/>
       <state_interface name="effort"/>
       <param name="lookup_csv">config/t200_lookup.csv</param>
@@ -193,9 +193,9 @@
       <param name="inverted">false</param>
       <param name="pwm_offset">0.0</param>
       <param name="channel">0</param>
-    </joint>
+    </gpio>
 
-    <joint name="$(arg robot_name)/Thruster_L_FORWARD_FRONT">
+    <gpio name="$(arg robot_name)/Thruster_L_FORWARD_FRONT">
       <command_interface name="effort"/>
       <state_interface name="effort"/>
       <param name="lookup_csv">config/t200_lookup.csv</param>
@@ -203,9 +203,9 @@
       <param name="inverted">false</param>
       <param name="pwm_offset">0.0</param>
       <param name="channel">1</param>
-    </joint>
+    </gpio>
 
-    <joint name="$(arg robot_name)/Thruster_R_FORWARD_REAR">
+    <gpio name="$(arg robot_name)/Thruster_R_FORWARD_REAR">
       <command_interface name="effort"/>
       <state_interface name="effort"/>
       <param name="lookup_csv">config/t200_lookup.csv</param>
@@ -213,9 +213,9 @@
       <param name="inverted">true</param>
       <param name="pwm_offset">0.0</param>
       <param name="channel">2</param>
-    </joint>
+    </gpio>
 
-    <joint name="$(arg robot_name)/Thruster_L_FORWARD_REAR">
+    <gpio name="$(arg robot_name)/Thruster_L_FORWARD_REAR">
       <command_interface name="effort"/>
       <state_interface name="effort"/>
       <param name="lookup_csv">config/t200_lookup.csv</param>
@@ -223,9 +223,9 @@
       <param name="inverted">true</param>
       <param name="pwm_offset">0.0</param>
       <param name="channel">3</param>
-    </joint>
+    </gpio>
 
-    <joint name="$(arg robot_name)/Thruster_R_UP_FRONT">
+    <gpio name="$(arg robot_name)/Thruster_R_UP_FRONT">
       <command_interface name="effort"/>
       <state_interface name="effort"/>
       <param name="lookup_csv">config/t200_lookup.csv</param>
@@ -233,9 +233,9 @@
       <param name="inverted">false</param>
       <param name="pwm_offset">0.0</param>
       <param name="channel">4</param>
-    </joint>
+    </gpio>
 
-    <joint name="$(arg robot_name)/Thruster_L_UP_FRONT">
+    <gpio name="$(arg robot_name)/Thruster_L_UP_FRONT">
       <command_interface name="effort"/>
       <state_interface name="effort"/>
       <param name="lookup_csv">config/t200_lookup.csv</param>
@@ -243,9 +243,9 @@
       <param name="inverted">true</param>
       <param name="pwm_offset">0.0</param>
       <param name="channel">5</param>
-    </joint>
+    </gpio>
 
-    <joint name="$(arg robot_name)/Thruster_R_UP_REAR">
+    <gpio name="$(arg robot_name)/Thruster_R_UP_REAR">
       <command_interface name="effort"/>
       <state_interface name="effort"/>
       <param name="lookup_csv">config/t200_lookup.csv</param>
@@ -253,9 +253,9 @@
       <param name="inverted">true</param>
       <param name="pwm_offset">0.0</param>
       <param name="channel">6</param>
-    </joint>
+    </gpio>
 
-    <joint name="$(arg robot_name)/Thruster_L_UP_REAR">
+    <gpio name="$(arg robot_name)/Thruster_L_UP_REAR">
       <command_interface name="effort"/>
       <state_interface name="effort"/>
       <param name="lookup_csv">config/t200_lookup.csv</param>
@@ -263,7 +263,7 @@
       <param name="inverted">false</param>
       <param name="pwm_offset">0.0</param>
       <param name="channel">7</param>
-    </joint>
+    </gpio>
   </ros2_control>
 
   <ros2_control name="$(arg robot_name)_sensors" type="system">
@@ -379,13 +379,13 @@
       <param name="environment">$(arg environment)</param>
     </hardware>
 
-    <joint name="$(arg robot_name)/lights_joint">
+    <gpio name="$(arg robot_name)/lights_joint">
       <param name="interface">sura_hardware_interface/LightsBluerovInterface</param>
       <command_interface name="pwm_us"/>
       <state_interface name="pwm_us"/>
       <param name="channel">11</param>
       <param name="controller">lights_controller</param>
-    </joint>
+    </gpio>
   </ros2_control>
 
 </robot>
